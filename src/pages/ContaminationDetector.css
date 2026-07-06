@@ -1,0 +1,747 @@
+/* ========================================
+   Contamination Detector — Page Styles
+   ======================================== */
+
+/* ── Page Layout ─────────────────────────── */
+.contam-page {
+  padding: var(--space-xl) var(--space-2xl);
+  min-height: 100vh;
+  animation: contam-fadeIn 0.5s ease;
+}
+
+@keyframes contam-fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ──────────────────────────────── */
+.contam-header {
+  margin-bottom: var(--space-xl);
+}
+
+.contam-header h1 {
+  font-family: var(--font-body);
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.contam-header p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  margin-top: var(--space-xs);
+}
+
+/* ── Tabs ────────────────────────────────── */
+.contam-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.contam-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(12px);
+}
+
+.contam-tab-btn:hover {
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+.contam-tab-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+/* ── Glass Card ──────────────────────────── */
+.contam-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(16px);
+  transition: border-color var(--transition-base);
+}
+
+.contam-card:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.contam-card-title {
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.contam-card-title svg {
+  color: var(--accent-cyan);
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Camera Section Layout ───────────────── */
+.contam-camera-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1100px) {
+  .contam-camera-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Camera Controls ─────────────────────── */
+.contam-camera-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.contam-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(8px);
+}
+
+.contam-btn:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+.contam-btn.primary {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+}
+
+.contam-btn.primary:hover {
+  background: rgba(6, 214, 160, 0.25);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.contam-btn.danger {
+  border-color: var(--accent-red);
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+}
+
+.contam-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  box-shadow: var(--shadow-glow-red);
+}
+
+.contam-btn.warning {
+  border-color: var(--accent-amber);
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+}
+
+.contam-btn.warning:hover {
+  background: rgba(251, 191, 36, 0.25);
+}
+
+/* Dark Store toggle */
+.contam-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.contam-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.contam-toggle.on {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan);
+}
+
+.contam-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: all var(--transition-base);
+}
+
+.contam-toggle.on::after {
+  left: 22px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan-glow);
+}
+
+/* ── Camera Viewport ─────────────────────── */
+.contam-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.contam-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contam-viewport canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Night-vision green overlay */
+.contam-viewport.nightvision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 214, 160, 0.08);
+  mix-blend-mode: screen;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.contam-viewport.nightvision video {
+  filter: contrast(1.5) brightness(1.2) saturate(0.5);
+}
+
+.contam-nightvision-badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(6, 214, 160, 0.2);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: contam-pulse 2s ease-in-out infinite;
+}
+
+@keyframes contam-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Camera placeholder / error */
+.contam-camera-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--space-md);
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.contam-camera-placeholder svg {
+  width: 56px;
+  height: 56px;
+  opacity: 0.4;
+}
+
+.contam-camera-placeholder h3 {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.contam-camera-placeholder p {
+  font-size: var(--font-size-sm);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.contam-camera-error {
+  color: var(--accent-red);
+}
+
+.contam-camera-error svg {
+  color: var(--accent-red);
+  opacity: 0.8;
+}
+
+.contam-camera-error h3 {
+  color: var(--accent-red);
+}
+
+/* ── Metrics Sidebar ─────────────────────── */
+.contam-metrics-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── Score Gauge ─────────────────────────── */
+.contam-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.contam-gauge-ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.contam-gauge-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.contam-gauge-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 8;
+}
+
+.contam-gauge-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease, stroke 0.5s ease;
+}
+
+.contam-gauge-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contam-gauge-number {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.contam-gauge-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* ── Status Badge ────────────────────────── */
+.contam-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  justify-content: center;
+}
+
+.contam-status-badge.clean {
+  background: rgba(6, 214, 160, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 214, 160, 0.3);
+}
+
+.contam-status-badge.suspicious {
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.contam-status-badge.contaminated {
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  animation: contam-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Stats Row ───────────────────────────── */
+.contam-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.contam-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+}
+
+.contam-stat-value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.contam-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* ── Detection Log ───────────────────────── */
+.contam-log {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contam-log::-webkit-scrollbar {
+  width: 4px;
+}
+
+.contam-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.contam-log::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 2px;
+}
+
+.contam-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: var(--font-size-xs);
+  animation: contam-logSlide 0.3s ease;
+}
+
+@keyframes contam-logSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.contam-log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.contam-log-dot.green  { background: var(--accent-cyan); }
+.contam-log-dot.yellow { background: var(--accent-amber); }
+.contam-log-dot.red    { background: var(--accent-red); }
+
+.contam-log-text {
+  color: var(--text-secondary);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.contam-log-time {
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Upload Tab ──────────────────────────── */
+.contam-upload-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+  .contam-upload-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contam-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 300px;
+  border: 2px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.01);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.contam-upload-zone:hover,
+.contam-upload-zone.dragover {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+
+.contam-upload-zone svg {
+  width: 48px;
+  height: 48px;
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.contam-upload-zone:hover svg {
+  color: var(--accent-cyan);
+}
+
+.contam-upload-zone h3 {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.contam-upload-zone p {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+/* Upload preview */
+.contam-upload-preview {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.contam-upload-preview img {
+  width: 100%;
+  display: block;
+}
+
+.contam-upload-preview canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Analysis Results ────────────────────── */
+.contam-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contam-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contam-result-row:last-child {
+  border-bottom: none;
+}
+
+.contam-result-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.contam-result-value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* Severity badge */
+.contam-severity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contam-severity.low {
+  background: rgba(6, 214, 160, 0.12);
+  color: var(--accent-cyan);
+}
+
+.contam-severity.medium {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent-blue);
+}
+
+.contam-severity.high {
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+}
+
+.contam-severity.critical {
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+}
+
+/* ── Progress Bar ────────────────────────── */
+.contam-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.contam-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease, background 0.4s ease;
+}
+
+/* ── Report Button ───────────────────────── */
+.contam-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-primary);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.contam-report-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+/* ── Empty State ─────────────────────────── */
+.contam-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 200px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.contam-empty svg {
+  width: 40px;
+  height: 40px;
+  opacity: 0.3;
+}
+
+/* ── Detection count pills ───────────────── */
+.contam-detections-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.contam-detection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,312 @@
+/* =============================================
+   Dashboard — Command Center
+   ============================================= */
+
+/* ---- Header ---- */
+.dash-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.dash-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ---- Shared card head ---- */
+.dash-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.dash-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── System Status ──────────────────────────── */
+.zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.zone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  transition: background var(--transition-fast);
+}
+
+.zone-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.zone-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zone-name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.zone-readings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.zone-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+/* ── Activity Feed ──────────────────────────── */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  transition: background var(--transition-fast);
+}
+
+.feed-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Border-left colours */
+.feed-border--cyan   { border-left-color: var(--accent-cyan); }
+.feed-border--amber  { border-left-color: var(--accent-amber); }
+.feed-border--violet { border-left-color: var(--accent-violet); }
+.feed-border--blue   { border-left-color: var(--accent-blue); }
+.feed-border--red    { border-left-color: var(--accent-red); }
+
+/* Feed icon bubble */
+.feed-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feed-icon--cyan   { background: var(--accent-cyan-dim);   color: var(--accent-cyan); }
+.feed-icon--amber  { background: var(--accent-amber-dim);  color: var(--accent-amber); }
+.feed-icon--violet { background: var(--accent-violet-dim); color: var(--accent-violet); }
+.feed-icon--blue   { background: var(--accent-blue-dim);   color: var(--accent-blue); }
+.feed-icon--red    { background: var(--accent-red-dim);     color: var(--accent-red); }
+
+.feed-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.feed-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-time {
+  flex-shrink: 0;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* ── Module Quick Access ────────────────────── */
+.module-grid {
+  margin-top: 0;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--glass-border);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.module-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.module-card:hover .module-arrow {
+  transform: translateX(4px);
+  color: var(--accent-cyan);
+}
+
+.module-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-inverse);
+}
+
+.module-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.module-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.module-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module-arrow {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  transition: all var(--transition-base);
+}
+
+/* ── Charts ─────────────────────────────────── */
+.chart-wrap {
+  flex: 1;
+  min-height: 220px;
+}
+
+/* ── Donut / Pie ────────────────────────────── */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex: 1;
+}
+
+.donut-chart {
+  flex: 1;
+  min-width: 0;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  min-width: 110px;
+}
+
+.legend-value {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 1200px) {
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-header {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .module-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .donut-wrap {
+    flex-direction: column;
+  }
+}

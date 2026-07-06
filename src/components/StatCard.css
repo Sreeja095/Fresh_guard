@@ -1,0 +1,87 @@
+.stat-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card--cyan:hover { box-shadow: var(--shadow-glow-cyan); }
+.stat-card--blue:hover { box-shadow: var(--shadow-glow-blue); }
+.stat-card--violet:hover { box-shadow: var(--shadow-glow-violet); }
+.stat-card--red:hover { box-shadow: var(--shadow-glow-red); }
+.stat-card--amber:hover { box-shadow: 0 0 20px var(--accent-amber-glow); }
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.stat-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon--cyan {
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+}
+.stat-icon--blue {
+  background: var(--accent-blue-dim);
+  color: var(--accent-blue);
+}
+.stat-icon--violet {
+  background: var(--accent-violet-dim);
+  color: var(--accent-violet);
+}
+.stat-icon--red {
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+}
+.stat-icon--amber {
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+}
+
+.stat-trend {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.stat-trend.up {
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+}
+
+.stat-trend.down {
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+}
+
+.stat-card-value {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-card-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}

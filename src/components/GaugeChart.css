@@ -1,0 +1,31 @@
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  position: relative;
+}
+
+.gauge-value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: -24px;
+  transition: color var(--transition-base);
+}
+
+.gauge-number {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.gauge-unit {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.gauge-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
